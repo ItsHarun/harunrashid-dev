@@ -73,10 +73,53 @@ export default function HumSupport() {
             Home screen. It never sends a notification.
           </p>
 
+          <h2>Talk</h2>
+          <h3>How long do messages last?</h3>
+          <p>
+            Each phone keeps its own copy for a day: yours fades a day after you send it, and your partner's a day
+            after they first see it. The ink lightens in its last few hours. To keep one, touch and hold it and choose{" "}
+            <em>Keep</em>. You both see the pin, and it stays until one of you chooses <em>Unkeep</em>.
+          </p>
+
+          <h3>Can my partner tell when I've read a message?</h3>
+          <p>
+            No. Hum has no read receipts and never tells the other phone that something was read.
+          </p>
+
+          <h3>What is live writing?</h3>
+          <p>
+            When you both have Talk open, you see each other's words appear as they're typed, and Hum shows a small
+            line while yours are going across. To turn it off, tap <strong>⋯</strong> in Talk and switch off{" "}
+            <em>Live writing</em>. If either of you turns it off, neither of you sees the other typing. Live words are
+            never stored.
+          </p>
+
+          <h3>Talk says "Ask them to update"</h3>
+          <p>
+            Talk needs the latest Hum on both phones. Once your partner updates and opens Hum, Talk unlocks for both
+            of you.
+          </p>
+
+          <h2>Special days</h2>
+          <h3>How do I add birthdays and anniversaries?</h3>
+          <p>
+            Tap the <em>Day</em> counter at the top of Home, or open your profile and choose <em>Our days</em>. Add your
+            birthdays, the day you got together, and any day that matters to you two with <em>Add a special day</em>.
+            Hum reminds you a week and a day before, and celebrates on the day.
+          </p>
+
+          <h3>What are "little things"?</h3>
+          <p>
+            Notes you keep about your partner, like their coffee order or favourite flowers, to look at before their
+            day. They stay on your phone and are never sent.
+          </p>
+
           <h2>Moments and drawing</h2>
           <h3>What can I share?</h3>
           <p>
-            Photos, notes, voice notes (up to 30 seconds) and doodles. Tap <strong>+</strong> on the Moments tab. Moments arrive
+            Photos, notes, voice notes (up to 30 seconds), doodles and flowers. Tap <strong>+</strong> on the Moments tab.
+            To send a letter for later, choose when it opens before you send it: <em>Right away</em>, one of your
+            upcoming days, or <em>Pick a date</em>. Moments arrive
             sealed, and your partner opens them when they're ready. To love a moment, open it and tap <em>Love it</em>,
             or touch and hold it.
           </p>
@@ -121,7 +164,8 @@ export default function HumSupport() {
           <h2>Privacy and your data</h2>
           <h3>Who can see what we share?</h3>
           <p>
-            Only the two of you. Touches, notes, photos, voice notes, drawings and trips are end-to-end encrypted.
+            Only the two of you. Messages, touches, notes, photos, voice notes, drawings, flowers, letters, special
+            days and trips are end-to-end encrypted.
             Hum has no ads, analytics or tracking. The full details are in the{" "}
             <Link href="/hum-couple-privacy-policy">privacy policy</Link>.
           </p>

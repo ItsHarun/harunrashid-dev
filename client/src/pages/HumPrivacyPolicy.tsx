@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import { Layout } from "@/components/Layout";
 
-const EFFECTIVE_DATE = "October 15, 2026";
+const EFFECTIVE_DATE = "November 22, 2026";
 const CONTACT_EMAIL = "hello@harunrashid.dev";
 
 export default function HumPrivacyPolicy() {
@@ -27,7 +27,8 @@ export default function HumPrivacyPolicy() {
 
           <h2>The short version</h2>
           <ul>
-            <li>What you share with your partner (touches, notes, photos, voice notes, drawings, your status and your trips) is end-to-end encrypted on your phone. I cannot read it.</li>
+            <li>What you share with your partner (messages, touches, notes, photos, voice notes, drawings, flowers, letters, special days, your status and your trips) is end-to-end encrypted on your phone. I cannot read it.</li>
+            <li>Messages in Talk fade by themselves: each phone deletes its own copy a day after it is read, unless one of you keeps it. There are no read receipts.</li>
             <li>There is no email, phone number or password. Hum uses an anonymous account.</li>
             <li>No ads, no analytics, no tracking, and no third-party SDKs other than the backend that relays your data. Nothing is sold or shared for advertising.</li>
             <li>Your location is shared only during a trip you start, only with your partner, and it is not stored on my servers.</li>
@@ -38,9 +39,11 @@ export default function HumPrivacyPolicy() {
 
           <h3>What you share with your partner (end-to-end encrypted)</h3>
           <p>
-            Touches, notes and captions, photos, voice notes, drawings and the live canvas, reactions, deletions, your
-            status (energy, what you need, and an optional note), your "together since" date, name changes after
-            pairing, and trip details (destination, start time, arrival time and live location) are encrypted on your
+            Messages in Talk (including what you are writing while live writing is on, keeps and screenshot notes),
+            touches, notes and captions, photos, voice notes, drawings and the live canvas, flowers, letters (and the
+            date a sealed letter opens), reactions, deletions, your status (energy, what you need, and an optional
+            note), your "together since" date, your birthday, the special days you add, name changes after pairing,
+            and trip details (destination, start time, arrival time and live location) are encrypted on your
             device before they leave it. The two phones agree on a shared key using X25519 key agreement, and content
             is sealed with ChaCha20-Poly1305. The server only relays and briefly stores the encrypted data. It does
             not have the key.
@@ -50,12 +53,39 @@ export default function HumPrivacyPolicy() {
             original photo's embedded metadata, such as where it was taken.
           </p>
 
+          <h3>Talk messages</h3>
+          <p>
+            Each message is sealed on your phone and delivered through the server like everything else above, then
+            deleted from the server once your partner's phone receives it. After that, each phone keeps its own copy
+            on its own clock: the receiver's copy is deleted a day after it is first shown on screen, and the
+            sender's copy a day after it was sent. Either of you can keep a message, and a kept message stays until
+            one of you un-keeps it. Your phone never tells your partner's phone that you have read something.
+          </p>
+          <p>
+            Live writing lets you see each other's words as you type, but only while you both have Talk open and
+            both have live writing turned on. Either of you can turn it off in Talk. What you type is sent sealed and
+            is never stored, on the server or on either phone. If you take a screenshot while Talk is open, your
+            partner sees a short note saying so.
+          </p>
+          <p>
+            On your phone, Talk messages are kept in their own file, protected by iOS data protection so it cannot
+            be read while the phone is locked, and excluded from your device backups.
+          </p>
+
+          <h3>Kept only on your phone</h3>
+          <p>
+            The "little things" you note about your partner stay on your phone and are never sent. Reminders for
+            birthdays, anniversaries and your special days are scheduled on your phone by iOS, and their text never
+            includes your little things.
+          </p>
+
           <h3>Names (not end-to-end encrypted)</h3>
           <p>
             The display names you and your partner enter during pairing are stored on the server in readable form.
             They are used to connect the two of you and to show who a notification is from. Your partner's name
             appears as the title of the notifications you receive. The text of each notification (for example "is
-            hugging you") is encrypted and only decrypted on the receiving phone.
+            hugging you", or "sent you a message" for Talk, which never includes the message itself) is encrypted and
+            only decrypted on the receiving phone.
           </p>
 
           <h3>Location</h3>
@@ -82,7 +112,8 @@ export default function HumPrivacyPolicy() {
             <li><strong>Anonymous account ID</strong>: created automatically when you pair, so the server knows which couple you belong to.</li>
             <li><strong>Encryption public key</strong>: shared through the server so your partner's phone can derive your shared key. Private keys never leave your device.</li>
             <li><strong>Push tokens</strong>: your device's notification token and, during a partner's trip, a Live Activity token, so the server can deliver notifications.</li>
-            <li><strong>Delivery metadata</strong>: for each message, who sent it, who it is for, when, its size, and a notification category such as "touch" or "moment". The server needs this to deliver your messages. It does not include their content.</li>
+            <li><strong>Delivery metadata</strong>: for each message, who sent it, who it is for, when, its size, and a notification category such as "touch", "moment" or "chat". The server needs this to deliver your messages. It does not include their content.</li>
+            <li><strong>Live signals</strong>: the live canvas, live writing and whether you have Talk open travel through the server's real-time relay, sealed. The server cannot read them, but it can see that such a signal was sent, when, and roughly how large it is (for example, that someone in a couple is typing). None of this is stored.</li>
             <li><strong>Pairing data</strong>: a temporary invite code, valid for 24 hours, and when it was used.</li>
             <li><strong>IP address</strong>: like any internet service, my hosting provider and Apple receive your IP address when your phone connects. Hum does not use it to identify or locate you.</li>
           </ul>
@@ -140,6 +171,7 @@ export default function HumPrivacyPolicy() {
           <h2>5. How long information is kept</h2>
           <ul>
             <li><strong>Messages and media</strong>: deleted from the server as soon as your partner's phone receives them. Messages that are never delivered are deleted automatically after 30 days.</li>
+            <li><strong>Talk messages on your phones</strong>: each copy is deleted a day after it is read (the sender's a day after sending), unless kept. A message that is never opened is deleted after 30 days.</li>
             <li><strong>Live location</strong>: never stored on the server.</li>
             <li><strong>Trip Live Activity tokens</strong>: deleted when the trip ends, and automatically within a few hours.</li>
             <li><strong>Invite codes</strong>: expire after 24 hours and are then deleted.</li>
@@ -157,13 +189,15 @@ export default function HumPrivacyPolicy() {
           </ul>
           <p>
             If you delete the app without unpairing, the couple stays on the server until your partner unpairs. Hum
-            data on your phone is included in your device backups, according to your iOS backup settings.
+            data on your phone is included in your device backups, according to your iOS backup settings, except Talk
+            messages, which are never backed up.
           </p>
 
           <h2>6. Your choices and rights</h2>
           <ul>
             <li>Turn off live location before starting a trip, or end a trip at any time.</li>
             <li>Delete a moment for both of you from the moment itself.</li>
+            <li>Turn live writing off in Talk, and keep or un-keep any message.</li>
             <li>Unpair and erase everything from Settings in the app.</li>
             <li>Turn permissions and notifications on or off in iOS Settings.</li>
           </ul>
