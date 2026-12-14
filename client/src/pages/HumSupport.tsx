@@ -81,6 +81,20 @@ export default function HumSupport() {
             <em>Keep</em>. You both see the pin, and it stays until one of you chooses <em>Unkeep</em>.
           </p>
 
+          <h3>How do I reply to a message?</h3>
+          <p>
+            Swipe the message to the right, or touch and hold it and choose <em>Reply</em>. Your reply shows a small
+            quote of it. If the original has faded, the quote says so.
+          </p>
+
+          <h3>What happens when I hold the send button?</h3>
+          <p>
+            A drawer opens with <strong>Bold</strong>, <em>Italic</em> and strikethrough for your message, and five ways
+            for it to arrive: <em>Heartbeat</em>, <em>Petals</em>, <em>Sealed</em> (they hold to open it),{" "}
+            <em>Handwritten</em> and <em>Whisper</em> (gone six hours after it's read). Slide onto one and let go to
+            send. Effects need the latest Hum on both phones.
+          </p>
+
           <h3>Can my partner tell when I've read a message?</h3>
           <p>
             No. Hum has no read receipts and never tells the other phone that something was read.

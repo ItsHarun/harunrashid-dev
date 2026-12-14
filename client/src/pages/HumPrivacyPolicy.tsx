@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import { Layout } from "@/components/Layout";
 
-const EFFECTIVE_DATE = "November 22, 2026";
+const EFFECTIVE_DATE = "December 14, 2026";
 const CONTACT_EMAIL = "hello@harunrashid.dev";
 
 export default function HumPrivacyPolicy() {
@@ -66,6 +66,12 @@ export default function HumPrivacyPolicy() {
             both have live writing turned on. Either of you can turn it off in Talk. What you type is sent sealed and
             is never stored, on the server or on either phone. If you take a screenshot while Talk is open, your
             partner sees a short note saying so.
+          </p>
+          <p>
+            Replies, formatting (bold, italic, strikethrough) and send effects such as Sealed or Whisper travel
+            inside the same sealed message. A reply carries only a pointer to the message it answers, never a copy of
+            it, so when the original fades the quote does too. A Whisper is deleted from both phones six hours after it
+            is read (the sender's copy six hours after it was sent), instead of a day.
           </p>
           <p>
             On your phone, Talk messages are kept in their own file, protected by iOS data protection so it cannot
