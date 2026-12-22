@@ -115,3 +115,15 @@
 .hum-footer nav { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 .hum-footer a { color: inherit; min-height: var(--hit-min); display: inline-flex; align-items: center; padding: 0 var(--space-2); }
 .hum-footer a:hover { color: var(--text); }
+
+/* Invite landing (/hum-couple/join/:code) */
+.hum-join { padding: var(--space-12) 0 var(--space-16); max-width: 40rem; }
+.hum-join h1 { font-size: clamp(40px, 11vw, 72px); margin: var(--space-3) 0 var(--space-4); }
+.hum-join-code { font: 600 clamp(32px, 9vw, 44px)/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.08em;
+  margin: var(--space-8) 0 0; color: var(--text); }
+.hum-join-status { min-height: 1.5em; margin: var(--space-3) 0 0; font-size: 15px; color: var(--text-secondary); }
+.hum-join-steps { list-style: decimal; margin: var(--space-6) 0 0; padding-left: var(--space-6); font-size: 17px; color: var(--text-secondary); }
+.hum-join-steps li { margin: var(--space-2) 0; }
+.hum-join-steps strong { color: var(--text); font-weight: 600; }
+.hum-join-open { margin-top: var(--space-8); font-size: 16px; color: var(--text-secondary); }
+button.hum-cta { font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
