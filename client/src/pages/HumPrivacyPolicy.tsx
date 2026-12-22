@@ -183,7 +183,7 @@ export default function HumPrivacyPolicy() {
               <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase Privacy Policy</a>.
             </li>
             <li>
-              <strong>PostHog</strong> provides usage analytics, hosted in the EU. PostHog processes data on my
+              <strong>PostHog</strong> provides usage analytics, hosted in the United States. PostHog processes data on my
               behalf. See the{" "}
               <a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer">PostHog Privacy Policy</a>.
             </li>
@@ -268,8 +268,8 @@ export default function HumPrivacyPolicy() {
           <h2>9. International transfers</h2>
           <p>
             Hum's service providers may process information in countries other than yours, including where my hosting
-            provider operates its data centers. Where this happens, I rely on the safeguards those providers offer for
-            international transfers.
+            provider operates its data centers. Usage analytics is stored by PostHog in the United States. Where
+            this happens, I rely on the safeguards those providers offer for international transfers.
           </p>
 
           <h2>10. Changes to this policy</h2>
