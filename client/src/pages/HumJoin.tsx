@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "wouter";
+import { Link } from "wouter";
 import "./hum-landing.css";
 
 const APP_STORE_URL = "https://apps.apple.com/app/hum-couples/id6823044664";
@@ -21,14 +21,25 @@ function useNoIndex() {
   }, []);
 }
 
+/** The code rides in the fragment (`#ABCD2345`), which browsers never send to the server. */
+function useInviteCode(): string | null {
+  const [code, setCode] = useState(() => normalized(window.location.hash.slice(1)));
+  useEffect(() => {
+    const update = () => setCode(normalized(window.location.hash.slice(1)));
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, []);
+  return code;
+}
+
 /**
  * Where an invite link lands when Hum isn't installed. With Hum installed, iOS opens the app instead
  * (Universal Link, see /.well-known/apple-app-site-association) and this page never shows.
  * Getting Hum copies the invite first, so after installing, "Paste invite" in Hum finds it.
  */
 export default function HumJoin() {
-  const code = normalized(useParams<{ code: string }>().code);
-  const link = code ? `https://www.harunrashid.dev/hum-couple/join/${code}` : null;
+  const code = useInviteCode();
+  const link = code ? `https://www.harunrashid.dev/hum-couple/join#${code}` : null;
   const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
 
   useEffect(() => {

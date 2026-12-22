@@ -32,7 +32,7 @@ function Router() {
       <Route path="/contact" component={Contact} />
       <Route path="/hum-couple-privacy-policy" component={HumPrivacyPolicy} />
       <Route path="/hum-couple-support" component={HumSupport} />
-      <Route path="/hum-couple/join/:code" component={HumJoin} />
+      <Route path="/hum-couple/join" component={HumJoin} />
       <Route path="/hum-couple" component={HumLanding} />
 
       {/* Detail pages */}

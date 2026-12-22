@@ -26,12 +26,18 @@
   <!-- Vercel Speed Insights -->
   <script>
     window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    // Hum invite codes are pairing secrets: never send them to analytics.
+    window.redactHumInvite = function (event) {
+      return Object.assign({}, event, { url: String(event.url).replace(/(\/hum-couple\/join)[^?]*(\?[^#]*)?(#.*)?$/i, "$1$2") });
+    };
+    window.si("beforeSend", window.redactHumInvite);
   </script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
 
   <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va("beforeSend", window.redactHumInvite);
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
