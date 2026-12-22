@@ -17,6 +17,7 @@ import PostDetail from "@/pages/PostDetail";
 import HumPrivacyPolicy from "@/pages/HumPrivacyPolicy";
 import HumSupport from "@/pages/HumSupport";
 import HumLanding from "@/pages/HumLanding";
+import HumJoin from "@/pages/HumJoin";
 
 function Router() {
   return (
@@ -31,6 +32,7 @@ function Router() {
       <Route path="/contact" component={Contact} />
       <Route path="/hum-couple-privacy-policy" component={HumPrivacyPolicy} />
       <Route path="/hum-couple-support" component={HumSupport} />
+      <Route path="/hum-couple/join" component={HumJoin} />
       <Route path="/hum-couple" component={HumLanding} />
 
       {/* Detail pages */}
