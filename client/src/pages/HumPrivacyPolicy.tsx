@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import { Layout } from "@/components/Layout";
 
-const EFFECTIVE_DATE = "December 14, 2026";
+const EFFECTIVE_DATE = "December 22, 2026";
 const CONTACT_EMAIL = "hello@harunrashid.dev";
 
 export default function HumPrivacyPolicy() {
@@ -30,7 +30,7 @@ export default function HumPrivacyPolicy() {
             <li>What you share with your partner (messages, touches, notes, photos, voice notes, drawings, flowers, letters, special days, your status and your trips) is end-to-end encrypted on your phone. I cannot read it.</li>
             <li>Messages in Talk fade by themselves: each phone deletes its own copy a day after it is read, unless one of you keeps it. There are no read receipts.</li>
             <li>There is no email, phone number or password. Hum uses an anonymous account.</li>
-            <li>No ads, no analytics, no tracking, and no third-party SDKs other than the backend that relays your data. Nothing is sold or shared for advertising.</li>
+            <li>No ads and no tracking. Hum counts which features are used (never what you write or share) to improve the app, and you can turn that off in Profile. Nothing is sold or shared for advertising.</li>
             <li>Your location is shared only during a trip you start, only with your partner, and it is not stored on my servers.</li>
             <li>A few things are not end-to-end encrypted, and they are listed below so you know exactly what they are.</li>
           </ul>
@@ -121,27 +121,45 @@ export default function HumPrivacyPolicy() {
             <li><strong>Delivery metadata</strong>: for each message, who sent it, who it is for, when, its size, and a notification category such as "touch", "moment" or "chat". The server needs this to deliver your messages. It does not include their content.</li>
             <li><strong>Live signals</strong>: the live canvas, live writing and whether you have Talk open travel through the server's real-time relay, sealed. The server cannot read them, but it can see that such a signal was sent, when, and roughly how large it is (for example, that someone in a couple is typing). None of this is stored.</li>
             <li><strong>Pairing data</strong>: a temporary invite code, valid for 24 hours, and when it was used.</li>
-            <li><strong>IP address</strong>: like any internet service, my hosting provider and Apple receive your IP address when your phone connects. Hum does not use it to identify or locate you.</li>
+            <li><strong>IP address</strong>: like any internet service, my hosting provider and Apple receive your IP address when your phone connects. Apart from the approximate country and city used for usage analytics (below), Hum does not use it to identify or locate you.</li>
           </ul>
+
+          <h3>Usage analytics</h3>
+          <p>
+            Unless you turn it off, Hum records which features are used, so I can see what helps couples and what
+            to improve. Each record is an event name with a few plain values, for example "a kiss was sent from the
+            widget", "a note moment was shared, without a caption" or "a drawing session had 4 strokes". Events are
+            linked to a random ID created when Hum is installed, a short code derived from your couple (not the
+            couple's ID itself), whether you're in demo mode, and how many touches you have received. PostHog, the
+            analytics service, works out an approximate country and city from your IP address. Each event also
+            carries the details PostHog adds by default: your device model, iOS and Hum versions, language, time
+            zone, screen size and whether you're on Wi-Fi or cellular.
+          </p>
+          <p>
+            Analytics never includes what you write or share: no message text, captions, names, birthdays, places,
+            photos, drawings, voice notes or locations. Hum does not record your screen or log every tap.
+            To stop it, turn off <em>Share usage data</em> in Profile. Hum then sends no further usage data.
+          </p>
 
           <h3>What Hum does not collect</h3>
           <p>
-            Hum does not collect your email address, phone number, contacts, advertising identifier, or usage
-            analytics. It contains no advertising, analytics, crash-reporting or tracking SDKs, and it does not track
-            you across other companies' apps or websites.
+            Hum does not collect your email address, phone number, contacts or advertising identifier. It contains
+            no advertising, crash-reporting or tracking SDKs, and it does not track you across other companies' apps
+            or websites.
           </p>
 
           <h3>Demo mode</h3>
           <p>
-            If you try Hum with a demo partner, the partner is simulated on your phone and nothing is sent to my
-            server. If you start a trip in demo mode, Apple Maps is still used to calculate an arrival time, as
+            If you try Hum with a demo partner, the partner is simulated on your phone and nothing you share is sent
+            to my server. Usage analytics still applies unless you turn it off. If you start a trip in demo mode, Apple Maps is still used to calculate an arrival time, as
             described above.
           </p>
 
           <h2>2. How the information is used</h2>
           <p>
-            Only to provide the app: to pair you with your partner, deliver what you send each other, show
-            notifications and trip updates, and keep the service secure and working. Your information is not used for
+            To provide the app: to pair you with your partner, deliver what you send each other, show
+            notifications and trip updates, and keep the service secure and working. Usage analytics is used only
+            to understand which features are used and to improve Hum. Your information is not used for
             advertising or profiling and is never sold.
           </p>
 
@@ -165,6 +183,11 @@ export default function HumPrivacyPolicy() {
               <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase Privacy Policy</a>.
             </li>
             <li>
+              <strong>PostHog</strong> provides usage analytics, hosted in the United States. PostHog processes data on my
+              behalf. See the{" "}
+              <a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer">PostHog Privacy Policy</a>.
+            </li>
+            <li>
               <strong>Apple</strong> provides push notifications, Live Activities and Apple Maps. See the{" "}
               <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a>.
             </li>
@@ -179,6 +202,7 @@ export default function HumPrivacyPolicy() {
             <li><strong>Messages and media</strong>: deleted from the server as soon as your partner's phone receives them. Messages that are never delivered are deleted automatically after 30 days.</li>
             <li><strong>Talk messages on your phones</strong>: each copy is deleted a day after it is read (the sender's a day after sending), unless kept. A message that is never opened is deleted after 30 days.</li>
             <li><strong>Live location</strong>: never stored on the server.</li>
+            <li><strong>Usage analytics</strong>: kept in PostHog for as long as it helps improve Hum. Because it is linked to a random install ID rather than to you, I may not be able to find one person's data. Turning off <em>Share usage data</em> stops new data right away.</li>
             <li><strong>Trip Live Activity tokens</strong>: deleted when the trip ends, and automatically within a few hours.</li>
             <li><strong>Invite codes</strong>: expire after 24 hours and are then deleted.</li>
             <li>
@@ -205,6 +229,7 @@ export default function HumPrivacyPolicy() {
             <li>Delete a moment for both of you from the moment itself.</li>
             <li>Turn live writing off in Talk, and keep or un-keep any message.</li>
             <li>Unpair and erase everything from Settings in the app.</li>
+            <li>Turn off <em>Share usage data</em> in Profile.</li>
             <li>Turn permissions and notifications on or off in iOS Settings.</li>
           </ul>
           <p>
@@ -219,7 +244,8 @@ export default function HumPrivacyPolicy() {
           <p>
             Where the GDPR applies, the legal basis for processing is to provide the service you asked for
             (performance of a contract), your consent for location, camera, microphone and notifications (which you
-            can withdraw in iOS Settings), and my legitimate interest in keeping the service secure.
+            can withdraw in iOS Settings), and my legitimate interest in keeping the service secure and in
+            understanding how Hum is used so I can improve it (usage analytics, which you can turn off in Profile).
           </p>
 
           <h2>7. Security</h2>
@@ -242,8 +268,8 @@ export default function HumPrivacyPolicy() {
           <h2>9. International transfers</h2>
           <p>
             Hum's service providers may process information in countries other than yours, including where my hosting
-            provider operates its data centers. Where this happens, I rely on the safeguards those providers offer for
-            international transfers.
+            provider operates its data centers. Usage analytics is stored by PostHog in the United States. Where
+            this happens, I rely on the safeguards those providers offer for international transfers.
           </p>
 
           <h2>10. Changes to this policy</h2>
