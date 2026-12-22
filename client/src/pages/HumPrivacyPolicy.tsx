@@ -131,7 +131,9 @@ export default function HumPrivacyPolicy() {
             widget", "a note moment was shared, without a caption" or "a drawing session had 4 strokes". Events are
             linked to a random ID created when Hum is installed, a short code derived from your couple (not the
             couple's ID itself), whether you're in demo mode, and how many touches you have received. PostHog, the
-            analytics service, works out an approximate country and city from your IP address.
+            analytics service, works out an approximate country and city from your IP address. Each event also
+            carries the details PostHog adds by default: your device model, iOS and Hum versions, language, time
+            zone, screen size and whether you're on Wi-Fi or cellular.
           </p>
           <p>
             Analytics never includes what you write or share: no message text, captions, names, birthdays, places,
