@@ -151,7 +151,7 @@ export default function HumLanding() {
               </li>
               <li className="hum-card">
                 <h3>No sign-up, no tracking</h3>
-                <p>No email, phone number or password. No ads, no analytics, and nothing sold.</p>
+                <p>No email, phone number or password. No ads, and your data is never sold.</p>
               </li>
             </ul>
             <p style={{ marginTop: "var(--space-6)" }}>

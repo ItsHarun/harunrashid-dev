@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import { Layout } from "@/components/Layout";
 
-const EFFECTIVE_DATE = "December 29, 2026";
+const EFFECTIVE_DATE = "December 30, 2026";
 const CONTACT_EMAIL = "hello@harunrashid.dev";
 
 export default function HumPrivacyPolicy() {
@@ -144,9 +144,21 @@ export default function HumPrivacyPolicy() {
             of notification, such as "touch" or "goodnight reminder", never its text.
           </p>
           <p>
+            Hum also records when the Hum Plus page is shown, and when a trial or purchase is started, cancelled or
+            completed. It never records which theme, wallpaper or photo you choose.
+          </p>
+          <p>
             Analytics never includes what you write or share: no message text, captions, names, birthdays, places,
             photos, drawings, voice notes or locations. Hum does not record your screen or log every tap.
             To stop it, turn off <em>Share usage data</em> in Profile. Hum then sends no further usage data.
+          </p>
+
+          <h3>Hum Plus</h3>
+          <p>
+            Apple handles payment for Hum Plus. We never see your card or your Apple Account. When you start the free
+            trial or buy Hum Plus, our server keeps Apple's transaction ID, which of the two it was, the date, and
+            whether it was refunded, linked to your anonymous Hum account. That's how Plus works for both of you. If
+            you erase everything, that record stays.
           </p>
 
           <h3>What Hum does not collect</h3>
