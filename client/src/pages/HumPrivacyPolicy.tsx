@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import { Layout } from "@/components/Layout";
 
-const EFFECTIVE_DATE = "December 22, 2026";
+const EFFECTIVE_DATE = "December 29, 2026";
 const CONTACT_EMAIL = "hello@harunrashid.dev";
 
 export default function HumPrivacyPolicy() {
@@ -93,6 +93,9 @@ export default function HumPrivacyPolicy() {
             hugging you", or "sent you a message" for Talk, which never includes the message itself) is encrypted and
             only decrypted on the receiving phone.
           </p>
+          <p>
+            Your phone's time zone is shared with your partner, end-to-end encrypted, so Hum can show their local time.
+          </p>
 
           <h3>Location</h3>
           <p>
@@ -136,6 +139,11 @@ export default function HumPrivacyPolicy() {
             zone, screen size and whether you're on Wi-Fi or cellular.
           </p>
           <p>
+            Hum also records when a notification arrives, whether you tap it or open Hum soon after, whether
+            notifications are allowed, and which of Hum's own reminders is due next and when. It records only the type
+            of notification, such as "touch" or "goodnight reminder", never its text.
+          </p>
+          <p>
             Analytics never includes what you write or share: no message text, captions, names, birthdays, places,
             photos, drawings, voice notes or locations. Hum does not record your screen or log every tap.
             To stop it, turn off <em>Share usage data</em> in Profile. Hum then sends no further usage data.
@@ -171,7 +179,7 @@ export default function HumPrivacyPolicy() {
             <li><strong>Microphone</strong>: to record voice notes (up to 30 seconds).</li>
             <li><strong>Location (while using the app)</strong>: only for trips, as described above.</li>
             <li><strong>Local network and nearby interaction</strong>: to pair two phones held side by side. During nearby pairing, your name and a pairing request are exchanged directly with the other phone over an encrypted local connection.</li>
-            <li><strong>Notifications</strong>: to let you know when your partner sends you something.</li>
+            <li><strong>Notifications</strong>: to let you know when your partner sends you something, and for Hum's own reminders. Reminders are planned on your phone, and you can turn them off in Profile.</li>
           </ul>
 
           <h2>4. Service providers</h2>
