@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import { Layout } from "@/components/Layout";
 
-const EFFECTIVE_DATE = "December 30, 2026";
+const EFFECTIVE_DATE = "December 31, 2026";
 const CONTACT_EMAIL = "hello@harunrashid.dev";
 
 export default function HumPrivacyPolicy() {
@@ -224,7 +224,11 @@ export default function HumPrivacyPolicy() {
             <li><strong>Live location</strong>: never stored on the server.</li>
             <li><strong>Usage analytics</strong>: kept in PostHog for as long as it helps improve Hum. Because it is linked to a random install ID rather than to you, I may not be able to find one person's data. Turning off <em>Share usage data</em> stops new data right away.</li>
             <li><strong>Trip Live Activity tokens</strong>: deleted when the trip ends, and automatically within a few hours.</li>
-            <li><strong>Invite codes</strong>: expire after 24 hours and are then deleted.</li>
+            <li>
+              <strong>Invite codes</strong>: stop working after 24 hours, or sooner if used or cancelled. The code and
+              the reason it stopped working are kept for about 30 days, so Hum can explain it to someone who opens an
+              old link. Nothing about who sent it is kept with it.
+            </li>
             <li>
               <strong>Your couple</strong>: names, public keys and pairing records stay on the server while you are
               paired. When either of you chooses <em>Unpair and erase everything</em>, the couple, both members'
