@@ -1,14 +1,12 @@
-import { useEffect } from "react";
 import { Link } from "wouter";
 import { Layout } from "@/components/Layout";
+import { HUM_PAGES, useHumPageMeta } from "@/lib/hum-pages";
 
 const EFFECTIVE_DATE = "December 31, 2026";
 const CONTACT_EMAIL = "hello@harunrashid.dev";
 
 export default function HumPrivacyPolicy() {
-  useEffect(() => {
-    document.title = "Hum: Couples — Privacy Policy";
-  }, []);
+  useHumPageMeta(HUM_PAGES.privacy);
 
   return (
     <Layout>

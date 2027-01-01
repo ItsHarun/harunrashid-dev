@@ -1,11 +1,34 @@
 {
+    "buildCommand": "npm run build",
+    "outputDirectory": "dist",
+    "trailingSlash": false,
     "rewrites": [
         {
             "source": "/api/(.*)",
             "destination": "/api"
         },
         {
-            "source": "/(.*)",
+            "source": "/hum-couple",
+            "destination": "/hum-couple.html"
+        },
+        {
+            "source": "/hum-couple-support",
+            "destination": "/hum-couple-support.html"
+        },
+        {
+            "source": "/hum-couple-privacy-policy",
+            "destination": "/hum-couple-privacy-policy.html"
+        },
+        {
+            "source": "/hum-couple/join",
+            "destination": "/hum-couple-join.html"
+        },
+        {
+            "source": "/:page(thinking|kue|beliefs|now|contact)",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/:type(thinking|kue)/:slug",
             "destination": "/index.html"
         }
     ],
