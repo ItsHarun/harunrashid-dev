@@ -1,28 +1,11 @@
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "wouter";
+import { HUM_APP_STORE_URL, HUM_PAGES, useHumPageMeta } from "@/lib/hum-pages";
 import "./hum-landing.css";
-
-const APP_STORE_URL = "https://apps.apple.com/app/hum-couples/id6823044664";
-
-const META_DESCRIPTION =
-  "Hum: Couples is a private space for the two of you. Send a touch they feel instantly, draw together live, share sealed moments and know when they're on the way.";
-
-function setMetaDescription(content: string): () => void {
-  let tag = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-  const created = !tag;
-  if (!tag) {
-    tag = document.createElement("meta");
-    tag.name = "description";
-    document.head.append(tag);
-  }
-  const previous = tag.content;
-  tag.content = content;
-  return () => (created ? tag!.remove() : (tag!.content = previous));
-}
 
 function AppStoreCta() {
   return (
-    <a className="hum-cta hum-cta--primary" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
+    <a className="hum-cta hum-cta--primary" href={HUM_APP_STORE_URL} target="_blank" rel="noopener noreferrer">
       Download on the App Store
     </a>
   );
@@ -69,10 +52,7 @@ function Feature({ eyebrow, title, body, phone, flip }: FeatureProps) {
 }
 
 export default function HumLanding() {
-  useEffect(() => {
-    document.title = "Hum: Couples — Feel close, all day";
-    return setMetaDescription(META_DESCRIPTION);
-  }, []);
+  useHumPageMeta(HUM_PAGES.landing);
 
   return (
     <div className="hum">
@@ -88,11 +68,11 @@ export default function HumLanding() {
         <main>
           <section className="hum-hero">
             <div>
-              <p className="hum-eyebrow">Hum: Couples · for iPhone</p>
+              <p className="hum-eyebrow">Hum: Long Distance Couples · for iPhone</p>
               <h1 className="hum-display">Feel close, <em>all day.</em></h1>
               <p className="hum-lede">
-                A private space for the two of you. Send a touch they feel instantly, draw together live, and know
-                when they're on the way home.
+                A private app for long distance couples, and for the hours apart. Send a touch they feel instantly,
+                talk in messages that fade, and draw together live.
               </p>
               <div className="hum-cta-row">
                 <AppStoreCta />
@@ -106,6 +86,13 @@ export default function HumLanding() {
             />
           </section>
 
+          <Feature
+            flip
+            eyebrow="Private chat"
+            title={<>Say it softly, <em>let it fade.</em></>}
+            body="Messages for just the two of you, end-to-end encrypted. Each one fades a day after it's read, and you can keep the sweet ones."
+            phone={{ src: "/hum/talk.jpg", alt: "The Talk tab: a short conversation with Leo, with one message pinned." }}
+          />
           <Feature
             eyebrow="Live canvas"
             title={<>Draw together, <em>live.</em></>}
@@ -137,7 +124,45 @@ export default function HumLanding() {
             phone={{ src: "/hum/status.jpg", alt: "Hum home screen showing how Leo is: okay energy, all good, and his local time." }}
           />
 
-          <section id="privacy" className="hum-section hum-privacy">
+          <section className="hum-section hum-group">
+            <p className="hum-eyebrow">Long distance</p>
+            <h2 className="hum-display">Made for <em>miles apart.</em></h2>
+            <ul className="hum-cards">
+              <li className="hum-card">
+                <h3>Two time zones, one day</h3>
+                <p>Their local time sits on your Home tab next to how they're doing, so you know when to call.</p>
+              </li>
+              <li className="hum-card">
+                <h3>Something to count down to</h3>
+                <p>Add your anniversary, birthdays and the dates only you two know. Hum reminds you before each one.</p>
+              </li>
+              <li className="hum-card">
+                <h3>Pair from anywhere</h3>
+                <p>Send your partner an invite link or a code. You don't need to be in the same room, or the same country.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section className="hum-section hum-group">
+            <p className="hum-eyebrow">Couple widget</p>
+            <h2 className="hum-display">Your person, <em>on your Home Screen.</em></h2>
+            <ul className="hum-cards">
+              <li className="hum-card">
+                <h3>Send a touch without opening Hum</h3>
+                <p>Tap Thinking, Kiss or Hug right on the widget.</p>
+              </li>
+              <li className="hum-card">
+                <h3>See the last touch between you</h3>
+                <p>The larger widget adds their energy, what they need and the days to your next special date.</p>
+              </li>
+              <li className="hum-card">
+                <h3>On the Lock Screen too</h3>
+                <p>A small widget keeps their name and latest touch in view before you unlock.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section id="privacy" className="hum-section hum-group">
             <p className="hum-eyebrow">Privacy</p>
             <h2 className="hum-display">Just the <em>two of you.</em></h2>
             <ul className="hum-cards">

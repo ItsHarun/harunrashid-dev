@@ -1,13 +1,11 @@
-import { useEffect } from "react";
 import { Link } from "wouter";
 import { Layout } from "@/components/Layout";
+import { HUM_PAGES, useHumPageMeta } from "@/lib/hum-pages";
 
 const CONTACT_EMAIL = "hello@harunrashid.dev";
 
 export default function HumSupport() {
-  useEffect(() => {
-    document.title = "Hum: Couples — Support";
-  }, []);
+  useHumPageMeta(HUM_PAGES.support);
 
   return (
     <Layout>

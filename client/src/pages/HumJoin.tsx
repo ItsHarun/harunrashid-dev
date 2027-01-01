@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
+import { HUM_APP_STORE_URL, HUM_PAGES, useHumPageMeta } from "@/lib/hum-pages";
 import "./hum-landing.css";
-
-const APP_STORE_URL = "https://apps.apple.com/app/hum-couples/id6823044664";
 
 /** Hum invite codes: 8 letters or digits, shown as "ABCD EFGH". */
 function normalized(raw: string | undefined): string | null {
@@ -42,9 +41,7 @@ export default function HumJoin() {
   const link = code ? `https://www.harunrashid.dev/hum-couple/join#${code}` : null;
   const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
 
-  useEffect(() => {
-    document.title = "Join on Hum: Couples";
-  }, []);
+  useHumPageMeta(HUM_PAGES.join);
   useNoIndex();
 
   async function copyInvite(): Promise<boolean> {
@@ -62,7 +59,7 @@ export default function HumJoin() {
   async function getHum(event: React.MouseEvent<HTMLAnchorElement>) {
     event.preventDefault();
     await copyInvite();
-    window.location.href = APP_STORE_URL;
+    window.location.href = HUM_APP_STORE_URL;
   }
 
   return (
@@ -88,7 +85,7 @@ export default function HumJoin() {
               </p>
 
               <div className="hum-cta-row">
-                <a className="hum-cta hum-cta--primary" href={APP_STORE_URL} onClick={getHum}>
+                <a className="hum-cta hum-cta--primary" href={HUM_APP_STORE_URL} onClick={getHum}>
                   Copy invite and get Hum
                 </a>
                 <button type="button" className="hum-cta hum-cta--quiet" onClick={copyInvite}>
@@ -117,7 +114,7 @@ export default function HumJoin() {
                 Ask for the invite again, or open Hum, choose Scan their code and enter the 8-character code.
               </p>
               <div className="hum-cta-row">
-                <a className="hum-cta hum-cta--primary" href={APP_STORE_URL}>Get Hum on the App Store</a>
+                <a className="hum-cta hum-cta--primary" href={HUM_APP_STORE_URL}>Get Hum on the App Store</a>
               </div>
             </>
           )}
