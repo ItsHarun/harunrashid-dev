@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Layout } from "@/components/Layout";
 import { HUM_PAGES, useHumPageMeta } from "@/lib/hum-pages";
 
-const EFFECTIVE_DATE = "December 31, 2026";
+const EFFECTIVE_DATE = "January 2, 2027";
 const CONTACT_EMAIL = "hello@harunrashid.dev";
 
 export default function HumPrivacyPolicy() {
@@ -81,6 +81,11 @@ export default function HumPrivacyPolicy() {
             The "little things" you note about your partner stay on your phone and are never sent. Reminders for
             birthdays, anniversaries and your special days are scheduled on your phone by iOS, and their text never
             includes your little things.
+          </p>
+          <p>
+            Hum keeps simple totals of your year together on your phone, such as how many hugs you sent each other and
+            which days you used Hum, so it can show you a look back at the end of the year. They are counts only, never
+            what you wrote or shared, and I never receive them. They are deleted when you unpair or erase Hum.
           </p>
 
           <h3>Names (not end-to-end encrypted)</h3>
